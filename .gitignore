@@ -4,5 +4,7 @@ tools/PakBuilder/bin/
 tools/PakBuilder/obj/
 *.pak
 *.zip
+!releases/*.pak
+!releases/*.zip
 *.loca
 .DS_Store
