@@ -1,0 +1,7 @@
+// Grant an additional Dread Ambusher extra attack charge when using Action Surge
+// on the first turn of combat (D&D 5e RAW: each Attack action on turn 1 gets +1 weapon attack).
+new entry "Shout_ActionSurge"
+type "SpellData"
+data "SpellType" "Shout"
+using "Shout_ActionSurge"
+data "SpellSuccess" "IF(HasStatus('DREAD_AMBUSHER') and HasStatus('DREAD_AMBUSHER_CHARGE')):SetStatusDuration(DREAD_AMBUSHER_CHARGE,1,Add);IF(HasStatus('DREAD_AMBUSHER') and not HasStatus('DREAD_AMBUSHER_CHARGE')):ApplyStatus(DREAD_AMBUSHER_CHARGE,100,1)"

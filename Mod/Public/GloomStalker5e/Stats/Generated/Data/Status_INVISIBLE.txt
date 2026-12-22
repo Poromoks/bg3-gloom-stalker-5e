@@ -1,0 +1,17 @@
+// Passive invisibility in darkness granted by Umbral Sight (5e).
+// Does not break when attacking or casting spells; ends immediately upon leaving
+// Heavily Obscured darkness or when revealed by See Invisibility / Faerie Fire / Branding Smite.
+new entry "UMBRAL_SIGHT_INVISIBLE"
+type "StatusData"
+data "StatusType" "INVISIBLE"
+using "INVISIBLE"
+data "DisplayName" "h1173d9d6gd9fbg43a3g81f8gd7750aa93423;1"
+data "Description" "h6c124874gd219g49a5ga98cg76d986d6aac5;1"
+data "Icon" "Action_UmbralCloak"
+data "StackId" "UMBRAL_SIGHT_INVISIBLE"
+data "StackPriority" "2"
+data "Boosts" "Invisibility();Advantage(AttackRoll);Disadvantage(AttackTarget);IgnoreLeaveAttackRange;DetectDisturbancesBlock(true)"
+data "StatusPropertyFlags" "UnavailableInActiveRoll;DisableOverhead;ExcludeFromPortraitRendering"
+data "StatusEffect" "bcb8586f-b17d-42f6-8ea9-210952604780"
+data "RemoveEvents" "OnObscurityChanged;OnMove;OnStatusApplied"
+data "RemoveConditions" "((IsStatusEvent(StatusEvent.OnObscurityChanged) or IsStatusEvent(StatusEvent.OnMove)) and not HasObscuredState(ObscuredState.HeavilyObscured,context.Source)) or (IsStatusEvent(StatusEvent.OnStatusApplied) and (HasStatus('SEE_INVISIBILITY_REVEAL',context.Source) or HasStatus('FAERIE_FIRE',context.Source) or HasStatus('BRANDING_SMITE',context.Source)))"

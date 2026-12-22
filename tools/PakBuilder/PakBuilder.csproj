@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LSLibDir Condition="'$(LSLibDir)' == ''">/home/antigravity/.tools/lslib/Packed/Tools</LSLibDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="LSLib">
+      <HintPath>$(LSLibDir)/LSLib.dll</HintPath>
+    </Reference>
+    <Reference Include="K4os.Compression.LZ4">
+      <HintPath>$(LSLibDir)/K4os.Compression.LZ4.dll</HintPath>
+    </Reference>
+    <Reference Include="K4os.Compression.LZ4.Streams">
+      <HintPath>$(LSLibDir)/K4os.Compression.LZ4.Streams.dll</HintPath>
+    </Reference>
+    <Reference Include="K4os.Hash.xxHash">
+      <HintPath>$(LSLibDir)/K4os.Hash.xxHash.dll</HintPath>
+    </Reference>
+    <Reference Include="ZstdSharp">
+      <HintPath>$(LSLibDir)/ZstdSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="System.IO.Hashing">
+      <HintPath>$(LSLibDir)/System.IO.Hashing.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

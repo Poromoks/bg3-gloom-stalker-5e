@@ -1,0 +1,39 @@
+// First-turn Dread Ambusher movement buff (+3m for the entire first turn).
+// Separated from attack consumption so using the bonus attack no longer removes
+// your remaining movement speed.
+new entry "DREAD_AMBUSHER"
+type "StatusData"
+data "StatusType" "BOOST"
+using "DREAD_AMBUSHER"
+data "Description" "h6e239a61g6db1g4768ga689ga2f700cd1bc6;1"
+data "DescriptionParams" "Distance(3);1d8"
+data "StackId" "DREAD_AMBUSHER"
+data "TickType" "EndTurn"
+data "Boosts" "ActionResource(Movement,3,0)"
+data "RemoveConditions" ""
+data "RemoveEvents" ""
+data "OnRemoveFunctors" "RemoveStatus(DREAD_AMBUSHER_CHARGE);RemoveStatus(DREAD_AMBUSHER_UNLOCKED)"
+
+// Tracks remaining Dread Ambusher extra attacks available on turn 1
+// (duration 1 = 1 charge; Action Surge increases duration to 2).
+new entry "DREAD_AMBUSHER_CHARGE"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "h8fe2d065g37c5g4c09ga086gb6a1db243351;2"
+data "Icon" "Action_DreadAmbusher_Melee"
+data "StackId" "DREAD_AMBUSHER_CHARGE"
+data "StackType" "Overwrite"
+data "TickType" "EndTurn"
+data "StatusPropertyFlags" "DisableOverhead;DisablePortraitIndicator;DisableCombatlog"
+
+// Applied when taking the Attack action on turn 1 to unlock the free +1d8 attack.
+new entry "DREAD_AMBUSHER_UNLOCKED"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "h8fe2d065g37c5g4c09ga086gb6a1db243351;2"
+data "Icon" "Action_DreadAmbusher_Ranged"
+data "StackId" "DREAD_AMBUSHER_UNLOCKED"
+data "StackType" "Overwrite"
+data "TickType" "EndTurn"
+data "StatusPropertyFlags" "DisableOverhead;DisablePortraitIndicator;DisableCombatlog"
+data "Boosts" "IF(HasStatus('DREAD_AMBUSHER_CHARGE',context.Source)):UnlockSpell(Target_DreadAmbusher);IF(HasStatus('DREAD_AMBUSHER_CHARGE',context.Source)):UnlockSpell(Projectile_DreadAmbusher)"

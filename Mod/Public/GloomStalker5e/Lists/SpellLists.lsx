@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<save>
+    <version major="4" minor="0" revision="9" build="328"/>
+    <region id="SpellLists">
+        <node id="root">
+            <children>
+                <node id="SpellList">
+                    <attribute id="Comment" type="LSString" value="Ranger Gloom Stalker Level 3 Spells (5e: Disguise Self only; Umbral Shroud and Dread Ambusher: Hide removed)"/>
+                    <attribute id="Spells" type="LSString" value="Shout_DisguiseSelf"/>
+                    <attribute id="UUID" type="guid" value="5ea6abd7-3e02-4e8d-9220-8a400e0019a4"/>
+                </node>
+            </children>
+        </node>
+    </region>
+</save>

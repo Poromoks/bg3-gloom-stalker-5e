@@ -1,0 +1,5 @@
+new entry "Target_DreadAmbusher"
+type "SpellData"
+data "SpellType" "Target"
+using "Target_DreadAmbusher"
+data "RequirementConditions" "HasStatus('DREAD_AMBUSHER_UNLOCKED') and HasStatus('DREAD_AMBUSHER_CHARGE')"

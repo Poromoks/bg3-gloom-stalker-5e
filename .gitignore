@@ -1,0 +1,8 @@
+build/
+dist/
+tools/PakBuilder/bin/
+tools/PakBuilder/obj/
+*.pak
+*.zip
+*.loca
+.DS_Store
