@@ -1,6 +1,7 @@
-// First-turn Dread Ambusher movement buff (+3m for the entire first turn).
-// Separated from attack consumption so using the bonus attack no longer removes
-// your remaining movement speed.
+// ============================================================================
+// Dread Ambusher: Turn-1 Movement Buff & Extra Attack Unlock
+// ============================================================================
+
 new entry "DREAD_AMBUSHER"
 type "StatusData"
 data "StatusType" "BOOST"
@@ -12,21 +13,7 @@ data "TickType" "EndTurn"
 data "Boosts" "ActionResource(Movement,3,0)"
 data "RemoveConditions" ""
 data "RemoveEvents" ""
-data "OnRemoveFunctors" "RemoveStatus(DREAD_AMBUSHER_CHARGE);RemoveStatus(DREAD_AMBUSHER_UNLOCKED)"
 
-// Tracks remaining Dread Ambusher extra attacks available on turn 1
-// (duration 1 = 1 charge; Action Surge increases duration to 2).
-new entry "DREAD_AMBUSHER_CHARGE"
-type "StatusData"
-data "StatusType" "BOOST"
-data "DisplayName" "h8fe2d065g37c5g4c09ga086gb6a1db243351;2"
-data "Icon" "Action_DreadAmbusher_Melee"
-data "StackId" "DREAD_AMBUSHER_CHARGE"
-data "StackType" "Overwrite"
-data "TickType" "EndTurn"
-data "StatusPropertyFlags" "DisableOverhead;DisablePortraitIndicator;DisableCombatlog"
-
-// Applied when taking the Attack action on turn 1 to unlock the free +1d8 attack.
 new entry "DREAD_AMBUSHER_UNLOCKED"
 type "StatusData"
 data "StatusType" "BOOST"
@@ -36,4 +23,132 @@ data "StackId" "DREAD_AMBUSHER_UNLOCKED"
 data "StackType" "Overwrite"
 data "TickType" "EndTurn"
 data "StatusPropertyFlags" "DisableOverhead;DisablePortraitIndicator;DisableCombatlog"
-data "Boosts" "IF(HasStatus('DREAD_AMBUSHER_CHARGE',context.Source)):UnlockSpell(Target_DreadAmbusher);IF(HasStatus('DREAD_AMBUSHER_CHARGE',context.Source)):UnlockSpell(Projectile_DreadAmbusher)"
+data "Boosts" "UnlockSpell(Target_DreadAmbusher);UnlockSpell(Projectile_DreadAmbusher)"
+
+// ============================================================================
+// Dread Ambusher: Dynamic Wisdom Modifier to Initiative (+1 .. +10)
+// Managed by BG3SE Server/GloomStalker5e.lua so Character Sheet shows a single
+// clean "+N (Dread Ambusher)" bonus instead of stacked +1 entries.
+// ============================================================================
+
+new entry "DREAD_AMBUSHER_INIT_BASE"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "hfad5bf4eg0236g4af2g970agfdc9c7d219e1;2"
+data "Icon" "Action_DreadAmbusher_Melee"
+data "StackId" "DREAD_AMBUSHER_INIT"
+data "StackType" "Overwrite"
+data "StatusPropertyFlags" "DisableOverhead;DisablePortraitIndicator;DisableCombatlog;IgnoreResting"
+data "StatusGroups" "SG_RemoveOnRespec"
+
+new entry "DREAD_AMBUSHER_INIT_1"
+type "StatusData"
+data "StatusType" "BOOST"
+using "DREAD_AMBUSHER_INIT_BASE"
+data "Boosts" "Initiative(1)"
+
+new entry "DREAD_AMBUSHER_INIT_2"
+type "StatusData"
+data "StatusType" "BOOST"
+using "DREAD_AMBUSHER_INIT_BASE"
+data "Boosts" "Initiative(2)"
+
+new entry "DREAD_AMBUSHER_INIT_3"
+type "StatusData"
+data "StatusType" "BOOST"
+using "DREAD_AMBUSHER_INIT_BASE"
+data "Boosts" "Initiative(3)"
+
+new entry "DREAD_AMBUSHER_INIT_4"
+type "StatusData"
+data "StatusType" "BOOST"
+using "DREAD_AMBUSHER_INIT_BASE"
+data "Boosts" "Initiative(4)"
+
+new entry "DREAD_AMBUSHER_INIT_5"
+type "StatusData"
+data "StatusType" "BOOST"
+using "DREAD_AMBUSHER_INIT_BASE"
+data "Boosts" "Initiative(5)"
+
+new entry "DREAD_AMBUSHER_INIT_6"
+type "StatusData"
+data "StatusType" "BOOST"
+using "DREAD_AMBUSHER_INIT_BASE"
+data "Boosts" "Initiative(6)"
+
+new entry "DREAD_AMBUSHER_INIT_7"
+type "StatusData"
+data "StatusType" "BOOST"
+using "DREAD_AMBUSHER_INIT_BASE"
+data "Boosts" "Initiative(7)"
+
+new entry "DREAD_AMBUSHER_INIT_8"
+type "StatusData"
+data "StatusType" "BOOST"
+using "DREAD_AMBUSHER_INIT_BASE"
+data "Boosts" "Initiative(8)"
+
+new entry "DREAD_AMBUSHER_INIT_9"
+type "StatusData"
+data "StatusType" "BOOST"
+using "DREAD_AMBUSHER_INIT_BASE"
+data "Boosts" "Initiative(9)"
+
+new entry "DREAD_AMBUSHER_INIT_10"
+type "StatusData"
+data "StatusType" "BOOST"
+using "DREAD_AMBUSHER_INIT_BASE"
+data "Boosts" "Initiative(10)"
+
+// ============================================================================
+// Umbral Sight: Darkvision Range Stacking (18m / 21m / 33m) & Helpers
+// Direct (non-IF) ActiveCharacterLight ensures the visual darkvision cone
+// renders reliably for every race.
+// ============================================================================
+
+new entry "UMBRAL_SIGHT_DV_BASE"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "hb36b3b79g383ag4553g80c6ge1ad145360ce;1"
+data "Icon" "PassiveFeature_SuperiorDarkvision"
+data "StackId" "UMBRAL_SIGHT_DV"
+data "StackType" "Overwrite"
+data "StatusPropertyFlags" "DisableOverhead;DisablePortraitIndicator;DisableCombatlog;IgnoreResting"
+data "StatusGroups" "SG_RemoveOnRespec"
+
+new entry "UMBRAL_SIGHT_DV_18"
+type "StatusData"
+data "StatusType" "BOOST"
+using "UMBRAL_SIGHT_DV_BASE"
+data "Boosts" "DarkvisionRangeMin(18);ActiveCharacterLight(051648e6-f05a-e41f-e398-ffd5cd148989)"
+
+new entry "UMBRAL_SIGHT_DV_21"
+type "StatusData"
+data "StatusType" "BOOST"
+using "UMBRAL_SIGHT_DV_BASE"
+data "Boosts" "DarkvisionRangeMin(21);ActiveCharacterLight(c46e7ba8-e746-7020-5146-287474d7b9f7)"
+
+new entry "UMBRAL_SIGHT_DV_33"
+type "StatusData"
+data "StatusType" "BOOST"
+using "UMBRAL_SIGHT_DV_BASE"
+data "Boosts" "DarkvisionRangeMin(33);ActiveCharacterLight(c46e7ba8-e746-7020-5146-287474d7b9f7)"
+
+new entry "UMBRAL_SIGHT_TOGGLED_ON"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "hb6af5afagbcbfg4f73g99eegfe5377f8021b;1"
+data "StackId" "UMBRAL_SIGHT_TOGGLED_ON"
+data "StatusPropertyFlags" "DisableOverhead;DisablePortraitIndicator;DisableCombatlog;IgnoreResting"
+data "StatusGroups" "SG_RemoveOnRespec"
+
+// Instant 0-turn probe status applied by BG3SE when a reveal status expires,
+// letting the engine's native HasObscuredState immediately restore invisibility.
+new entry "UMBRAL_SIGHT_RECHECK"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "hb6af5afagbcbfg4f73g99eegfe5377f8021b;1"
+data "StackId" "UMBRAL_SIGHT_RECHECK"
+data "StatusPropertyFlags" "DisableOverhead;DisablePortraitIndicator;DisableCombatlog"
+data "OnApplyFunctors" "IF(HasObscuredState(ObscuredState.HeavilyObscured,context.Source) and not HasStatus('UMBRAL_SIGHT_INVISIBLE',context.Source) and not HasStatus('SEE_INVISIBILITY_REVEAL',context.Source) and not HasStatus('FAERIE_FIRE',context.Source) and not HasStatus('BRANDING_SMITE',context.Source)):ApplyStatus(SELF,UMBRAL_SIGHT_INVISIBLE,100,-1)"

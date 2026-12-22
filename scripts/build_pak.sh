@@ -5,7 +5,7 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 LSLIB_DIR="${LSLIB_DIR:-/home/antigravity/.tools/lslib/Packed/Tools}"
 MOD_NAME="GloomStalker5e"
 MOD_UUID="cd76f359-6381-439b-9edc-addf3efae182"
-VERSION64="36028797018963968"
+VERSION64="72057594037927936"
 STAGING_DIR="${ROOT_DIR}/build/staging"
 DIST_DIR="${ROOT_DIR}/dist"
 
@@ -13,6 +13,17 @@ if [[ ! -f "${LSLIB_DIR}/LSLib.dll" ]]; then
     echo "Error: LSLib.dll not found in ${LSLIB_DIR}" >&2
     echo "Set LSLIB_DIR=/path/to/Packed/Tools (from Norbyte/lslib ExportTool)." >&2
     exit 1
+fi
+
+# Run static validation before building
+python3 "${ROOT_DIR}/scripts/validate_mod.py"
+
+# Check Lua syntax if luac is available
+if command -v luac >/dev/null 2>&1; then
+    while IFS= read -r -d '' lua_file; do
+        luac -p "${lua_file}"
+        echo "[OK]   Lua syntax valid: ${lua_file#${ROOT_DIR}/}"
+    done < <(find "${ROOT_DIR}/Mod" -type f -name '*.lua' -print0)
 fi
 
 rm -rf "${STAGING_DIR}" "${DIST_DIR}"
@@ -47,7 +58,7 @@ cat > "${DIST_DIR}/info.json" <<EOF
       "Name": "Gloom Stalker 5e",
       "Folder": "${MOD_NAME}",
       "Version": "${VERSION64}",
-      "Description": "Updates Gloom Stalker Ranger's Dread Ambusher and Umbral Sight to canonical D&D 5e rules.",
+      "Description": "BG3SE-powered mod updating Gloom Stalker Ranger's Dread Ambusher and Umbral Sight to canonical D&D 5e rules.",
       "UUID": "${MOD_UUID}",
       "Created": "$(date -u +"%Y-%m-%dT%H:%M:%SZ")",
       "Dependencies": [],

@@ -1,6 +1,8 @@
 // Passive invisibility in darkness granted by Umbral Sight (5e).
-// Does not break when attacking or casting spells; ends immediately upon leaving
-// Heavily Obscured darkness or when revealed by See Invisibility / Faerie Fire / Branding Smite.
+// - Does not break when attacking or casting spells.
+// - Ends immediately upon leaving Heavily Obscured darkness or when revealed
+//   by See Invisibility, Faerie Fire, or Branding Smite.
+// - Respects Blindsight, Truesight, and Devil's Sight on attackers.
 new entry "UMBRAL_SIGHT_INVISIBLE"
 type "StatusData"
 data "StatusType" "INVISIBLE"
@@ -10,7 +12,7 @@ data "Description" "h6c124874gd219g49a5ga98cg76d986d6aac5;1"
 data "Icon" "Action_UmbralCloak"
 data "StackId" "UMBRAL_SIGHT_INVISIBLE"
 data "StackPriority" "2"
-data "Boosts" "Invisibility();Advantage(AttackRoll);Disadvantage(AttackTarget);IgnoreLeaveAttackRange;DetectDisturbancesBlock(true)"
+data "Boosts" "Invisibility();Advantage(AttackRoll);IF(not Tagged('BLINDSIGHT',context.Source) and not HasStatus('TRUESIGHT',context.Source) and not HasPassive('DevilsSight',context.Source)):Disadvantage(AttackTarget);IgnoreLeaveAttackRange;DetectDisturbancesBlock(true)"
 data "StatusPropertyFlags" "UnavailableInActiveRoll;DisableOverhead;ExcludeFromPortraitRendering"
 data "StatusEffect" "bcb8586f-b17d-42f6-8ea9-210952604780"
 data "RemoveEvents" "OnObscurityChanged;OnMove;OnStatusApplied"
