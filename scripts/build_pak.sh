@@ -5,7 +5,7 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 LSLIB_DIR="${LSLIB_DIR:-/home/antigravity/.tools/lslib/Packed/Tools}"
 MOD_NAME="GloomStalker5e"
 MOD_UUID="cd76f359-6381-439b-9edc-addf3efae182"
-VERSION64="72057594037927936"
+VERSION64="72057596185411584"
 STAGING_DIR="${ROOT_DIR}/build/staging"
 DIST_DIR="${ROOT_DIR}/dist"
 
@@ -18,12 +18,15 @@ fi
 # Run static validation before building
 python3 "${ROOT_DIR}/scripts/validate_mod.py"
 
-# Check Lua syntax if luac is available
+# Check Lua syntax and run unit tests if lua/luac are available
 if command -v luac >/dev/null 2>&1; then
     while IFS= read -r -d '' lua_file; do
         luac -p "${lua_file}"
         echo "[OK]   Lua syntax valid: ${lua_file#${ROOT_DIR}/}"
     done < <(find "${ROOT_DIR}/Mod" -type f -name '*.lua' -print0)
+fi
+if command -v lua5.4 >/dev/null 2>&1; then
+    lua5.4 "${ROOT_DIR}/tests/test_gloom_stalker_5e.lua"
 fi
 
 rm -rf "${STAGING_DIR}" "${DIST_DIR}"
